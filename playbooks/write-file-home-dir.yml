@@ -1,0 +1,9 @@
+---
+- name: Write hostname in /tmp/hostname file
+  hosts: monitoring
+
+  tasks:
+  - name: write hostname using jinja2
+    ansible.builtin.template:
+       src: templates/test.j2 # fichero jinja en ruta local (control-node)
+       dest: /tmp/hostname # fichero remoto en host destino

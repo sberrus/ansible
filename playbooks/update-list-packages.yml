@@ -1,0 +1,13 @@
+- name: Update and list upgradable packages
+  hosts: prod
+  become: true
+
+  tasks:
+    # Update the repository and safe upgrade packages to last version 
+    - name: Update apt repository
+      become: true
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+      register: result
+    
